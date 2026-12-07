@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Fair Pre-Order</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <img class="logo" src="images/NU%20logo.png" alt="National University logo">
+    <span class="brand">
+      <span class="brand-name">KAIN.</span>
+      <span class="brand-sub">Campus Eats</span>
+    </span>
+  </nav>
+
+  <header class="site-header enter" style="--i:0">
+    <span class="label">Food Fair</span>
+    <h1>Skip the long line.</h1>
+    <p>Reserve your meals at least <strong>2 hours before</strong> pickup, up to <strong>5 meals</strong> per person.</p>
+  </header>
+
+  <main>
+    <section class="card enter" style="--i:1" aria-labelledby="form-title">
+      <h2 id="form-title">Order Form</h2>
+
+      <form id="order-form" novalidate>
+        <div class="field enter" style="--i:2">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="e.g., Maria Santos" required>
+        </div>
+
+        <div class="field select enter" style="--i:3">
+          <span class="field-label" id="stall-label">Stall</span>
+          <button type="button" class="trigger" id="stall-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="stall-label stall-text">
+            <span class="trigger-text" id="stall-text">Choose a stall</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="menu" id="stall-menu" role="listbox" tabindex="-1" aria-labelledby="stall-label"></ul>
+        </div>
+
+        <div class="field select" id="meal-field" hidden>
+          <span class="field-label" id="meal-label">Menu</span>
+          <button type="button" class="trigger" id="meal-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="meal-label meal-text">
+            <span class="trigger-text" id="meal-text">Choose a meal</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="menu" id="meal-menu" role="listbox" tabindex="-1" aria-labelledby="meal-label"></ul>
+        </div>
+
+        <div class="row enter" style="--i:4">
+          <div class="field">
+            <label for="qty">Quantity</label>
+            <input type="number" id="qty" name="qty" min="1" max="5" value="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="date">Pickup date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+        </div>
+
+        <fieldset class="field enter" style="--i:5">
+          <legend>Pickup time</legend>
+          <div class="seg" id="seg">
+            <label><input type="radio" name="time" value="10:00–11:00 AM" checked><span>10:00–11:00 AM</span></label>
+            <label><input type="radio" name="time" value="12:00–1:00 PM"><span>12:00–1:00 PM</span></label>
+            <label><input type="radio" name="time" value="3:00–4:00 PM"><span>3:00–4:00 PM</span></label>
+            <div class="knob" id="knob" aria-hidden="true">
+              <span>10:00–11:00 AM</span>
+              <span>12:00–1:00 PM</span>
+              <span>3:00–4:00 PM</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field enter" style="--i:6">
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" name="notes" placeholder="e.g., No onions, please">
+        </div>
+
+        <div class="enter" style="--i:7">
+          <button type="submit" class="submit" id="submit">
+            <span class="fill" aria-hidden="true"></span>
+            <span class="submit-text">Place Pre-Order</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="message" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Pay at pickup. Please show your order summary at the booth.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
